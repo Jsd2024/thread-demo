@@ -1,0 +1,90 @@
+{
+  "info": {
+    "_postman_id": "e044aefc-8585-43c9-ae2e-327e1bd5a654",
+    "name": "Thread Demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "8475586"
+  },
+  "item": [
+    {
+      "name": "withdraw",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:9096/api/withdraw",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9096",
+          "path": [
+            "api",
+            "withdraw"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "synchronization",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/syn",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "syn"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "lock",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/lock",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "lock"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "atomic",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/syn",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "syn"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
