@@ -1,56 +1,41 @@
 package org.thrd.demo.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.thrd.demo.model.DepositTask;
-import org.thrd.demo.model.WithdrawTask;
+import org.thrd.demo.model.*;
 import org.thrd.demo.service.BankAccountAtomic;
 import org.thrd.demo.service.BankAccountLock;
-import org.thrd.demo.service.BankAccountSyn;
 
 @RequestMapping("/api")
 @RestController
 public class ClientController {
 
+    @Autowired
+    Customer1Syn customer1Syn;
+    @Autowired
+    Customer2Syn customer2Syn;
+
+    @Autowired
+    Customer1Atomic customer1Atomic;
+    @Autowired
+    Customer2Atomic customer2Atomic;
+
     @RequestMapping("/syn")
     public void bankMgmtSyn()
     {
-        BankAccountSyn account1 = new BankAccountSyn(500);
-        BankAccountSyn account2 = new BankAccountSyn(1000);
-// Thread 1: Customer 1 withdrawing from account1
-        Thread customer1 = new Thread(() -> {
-            account1.withdraw(200); // Withdraw from account 1
-            account1.deposit(100); // Deposit to account 1
-            BankAccountSyn.recordTransaction(); // Update transaction count (shared)
-        });
-// Thread 2: Customer 2 withdrawing from account2
-        Thread customer2 = new Thread(() -> {
-            account2.withdraw(300); // Withdraw from account 2
-            account2.deposit(200); // Deposit to account 2
-            BankAccountSyn.recordTransaction(); // Update transaction count (shared)
-        });
-        customer1.start();
-        customer2.start();
+        customer1Syn.setName("Account-1-customer1Syn");
+        customer2Syn.setName("Account-2-customer2Syn");
+        customer1Syn.start();
+        customer2Syn.start();
     }
     @RequestMapping("/atomic")
     public void bankMgmtAtomic()
     {
-        BankAccountAtomic account1 = new BankAccountAtomic(500);
-        BankAccountAtomic account2 = new BankAccountAtomic(1000);
-// Thread 1: Customer 1 withdrawing from account1
-        Thread customer1 = new Thread(() -> {
-            account1.withdraw(200); // Withdraw from account 1
-            account1.deposit(100); // Deposit to account 1
-            BankAccountAtomic.recordTransaction(); // Update transaction count (shared)
-        });
-// Thread 2: Customer 2 withdrawing from account2
-        Thread customer2 = new Thread(() -> {
-            account2.withdraw(300); // Withdraw from account 2
-            account2.deposit(200); // Deposit to account 2
-            BankAccountAtomic.recordTransaction(); // Update transaction count (shared)
-        });
-        customer1.start();
-        customer2.start();
+        customer1Atomic.setName("Account-1-customer1Atomic");
+        customer2Atomic.setName("Account-2-customer2Atomic");
+        customer1Atomic.start();
+        customer2Atomic.start();
     }
 
 
